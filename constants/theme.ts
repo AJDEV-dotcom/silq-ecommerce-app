@@ -1,53 +1,81 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+import { Dimensions } from 'react-native';
 
-import { Platform } from 'react-native';
+const { width, height } = Dimensions.get('window');
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+export const COLORS = {
+  // Core Palette
+  crimson: '#D7263D',
+  nights: '#02182B',
 
-export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+  // Primary / Background
+  primary: '#D7263D',
+  background: '#02182B',
+
+  // Layered Surfaces
+  cardLight: '#08243D',   // Light card backgrounds (for banners, categories, new arrivals)
+  cardMedium: '#132F4C',  // Alternate darker card backgrounds
+  surfaceDark: '#01111D', // Deep background areas
+
+  // Accents & Highlights
+  accentSoft: '#F45B69',
+  border: 'rgba(255,255,255,0.08)',
+
+  // Text
+  textPrimary: '#FFFFFF',
+  textSecondary: '#C9D1D9',
+  textMuted: '#9AA4B1',
+
+  // Utility
+  white: '#FFFFFF',
+  black: '#000000',
+  gray: '#A0A0A0',
+  lightGray: '#DADCE0',
+  darkGray: '#94A1B2',
+
+  // Legacy (for existing code)
+  atlasRed: '#D7263D',
+  bisque: '#02182B',
+};
+
+export const SIZES = {
+  padding: 20,
+  margin: 16,
+  radius: 12,
+  font: {
+    h1: 28,
+    h2: 24,
+    h3: 20,
+    body: 16,
+    small: 12,
   },
-  dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+  icon: 24,
+  // --- ADDED THESE ---
+  width,
+  height,
+  // --- END ADDITION ---
+};
+
+export const FONTS = {
+  regular: 'Poppins-Regular',
+  semiBold: 'Poppins-SemiBold',
+  bold: 'Poppins-Bold',
+  logo: 'EmilysCandy-Regular', // <-- ADDED THIS FONT
+};
+
+export const SHADOWS = {
+  small: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.15,
+    shadowRadius: 1.5,
+    elevation: 2,
+  },
+  medium: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 4,
   },
 };
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
